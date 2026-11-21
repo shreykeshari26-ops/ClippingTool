@@ -1,8 +1,10 @@
 from pathlib import Path
-import json, subprocess, uuid, threading, shutil
-import sys
-import time
-import os
+import os, sys, shutil
+_ROOT = Path(__file__).resolve().parent
+_VENV_BIN = _ROOT / '.venv' / 'Scripts'
+if str(_VENV_BIN) not in os.environ.get('PATH', ''):
+    os.environ['PATH'] = f"{_VENV_BIN};{_ROOT};" + os.environ.get('PATH', '')
+import json, subprocess, uuid, threading, time
 import ytdl      # first: keeps yt-dlp fresh before it is imported, and handles YouTube's bot check
 import report    # local error log + "Report a problem"
 import encoders  # picks NVENC / VideoToolbox / x264 by what works on this computer

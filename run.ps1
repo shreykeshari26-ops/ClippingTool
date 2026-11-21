@@ -1,6 +1,7 @@
 # NeonClipping launcher (Windows). Creates .venv on first run, starts the app, opens the browser.
 $ErrorActionPreference = 'Stop'
 Set-Location $PSScriptRoot
+$env:Path = [System.Environment]::GetEnvironmentVariable("Path","Machine") + ";" + [System.Environment]::GetEnvironmentVariable("Path","User") + ";$PSScriptRoot\.venv\Scripts;$PSScriptRoot"
 if (-not (Test-Path .venv/Scripts/python.exe)) {
     python -m venv .venv
     .venv/Scripts/python.exe -m pip install -r requirements.txt

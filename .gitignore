@@ -32,6 +32,7 @@ __pycache__/
 !NeonClipping-Setup.bat
 !start-neonclipping.bat
 !stop-neonclipping.bat
+!push-to-github.bat
 !docs/.nojekyll
 !docs/*.mp4
 
